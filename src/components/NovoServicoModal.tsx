@@ -117,8 +117,9 @@ export default function NovoServicoModal({ onClose, clienteIdInicial }: Props) {
     if (!dataAgendada) errs.dataAgendada = 'Informe a data'
     if (formaPagamento === 'garantia' && !operadorOcorrencia) errs.operadorOcorrencia = 'Informe o operador da ocorrência'
     if (!valorDispensado && (!valor || Number(valor) <= 0)) errs.valor = 'Informe um valor válido'
-    if (!garantiaAte) errs.garantiaAte = 'Informe até quando vale a garantia'
-    else if (dataAgendada && garantiaAte < dataAgendada) errs.garantiaAte = 'A garantia não pode terminar antes da data do serviço'
+    if (!garantiaAte) {
+      if (!valorDispensado) errs.garantiaAte = 'Informe até quando vale a garantia'
+    } else if (dataAgendada && garantiaAte < dataAgendada) errs.garantiaAte = 'A garantia não pode terminar antes da data do serviço'
     if (formaPagamento === 'boleto_pj' && parcelas > 1) {
       const incompleta = parcelasExtras.some((p) => !p.valor || Number(p.valor) <= 0 || !p.vencimento)
       if (incompleta) errs.parcelas = 'Preencha valor e data de pagamento de todas as parcelas'
@@ -576,7 +577,7 @@ export default function NovoServicoModal({ onClose, clienteIdInicial }: Props) {
 
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1.5">
-              Garantia até <span className="text-rose-600">*</span>
+              Garantia até {!valorDispensado && <span className="text-rose-600">*</span>}
             </label>
             <input
               type="date"
