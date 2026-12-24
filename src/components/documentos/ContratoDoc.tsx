@@ -30,6 +30,8 @@ function Clausula({ numero, titulo, children }: { numero: string; titulo: string
 
 export default function ContratoDoc({ contrato }: Props) {
   const assinatura = new Date(contrato.dataAssinatura + 'T00:00:00')
+  // Texto extenso ou com várias linhas vira um parágrafo próprio, sem negrito.
+  const textoLongo = contrato.servicosAbrangidos.includes('\n') || contrato.servicosAbrangidos.length > 150
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-card p-8 max-w-3xl mx-auto space-y-5 print:rounded-none print:border-0 print:shadow-none print:max-w-none print:mx-0">
@@ -56,7 +58,10 @@ export default function ContratoDoc({ contrato }: Props) {
 
       <Clausula numero="PRIMEIRA" titulo="OBJETO">
         <p>
-          1. O presente contrato tem por objeto a prestação de <strong>serviços de controle de pragas urbanas</strong>, abrangendo: <strong>{contrato.servicosAbrangidos}</strong>.
+          1. O presente contrato tem por objeto a prestação de <strong>serviços de controle de pragas urbanas</strong>, abrangendo:{' '}
+          {textoLongo
+            ? <span className="block whitespace-pre-line mt-1">{contrato.servicosAbrangidos}</span>
+            : <><strong>{contrato.servicosAbrangidos.replace(/\.+$/, '')}</strong>.</>}
           {contrato.reajustePercentual > 0 && <> Com um <strong>reajuste de {contrato.reajustePercentual}%</strong> em relação ao contrato anterior.</>}
         </p>
         <p>1.2. A periodicidade dos serviços será <strong>{contrato.periodicidade.toLowerCase()}</strong>.</p>
@@ -113,7 +118,7 @@ export default function ContratoDoc({ contrato }: Props) {
         Rio de Janeiro, {assinatura.getDate()} de {MESES[assinatura.getMonth()]} de {assinatura.getFullYear()}.
       </p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-4 print:break-inside-avoid">
         <div className="text-sm text-slate-700 space-y-1">
           <p className="font-bold text-ink-900">CONTRATANTE:</p>
           <p>{contrato.contratanteNome}</p>

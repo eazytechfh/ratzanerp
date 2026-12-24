@@ -127,7 +127,8 @@ export default function NovoContratoModal({ cliente, onClose, onCreated }: Props
             <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">Objeto do contrato</p>
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1.5">Serviços abrangidos</label>
-              <input
+              <textarea
+                rows={4}
                 value={servicosAbrangidos}
                 onChange={(e) => setServicosAbrangidos(e.target.value)}
                 placeholder="Ex: Desinsetização: baratas, pulgas, carrapatos e Desratização"

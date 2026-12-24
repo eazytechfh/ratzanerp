@@ -30,6 +30,13 @@ body {
     size: A4;
     margin: 10mm;
   }
+  /* Documento aberto em janela (contrato): esconde a página que está por trás. */
+  body:has(.print-portal) {
+    background: #fff !important;
+  }
+  body:has(.print-portal) #root {
+    display: none !important;
+  }
   aside,
   header {
     display: none !important;
