@@ -1,5 +1,6 @@
 import React from 'react'
 import type { Contrato } from '../../types'
+import { EMPRESAS_EMISSORAS } from '../../types'
 
 interface Props {
   contrato: Contrato
@@ -29,6 +30,7 @@ function Clausula({ numero, titulo, children }: { numero: string; titulo: string
 }
 
 export default function ContratoDoc({ contrato }: Props) {
+  const empresa = EMPRESAS_EMISSORAS[contrato.empresaEmissora ?? 'ratzan']
   const assinatura = new Date(contrato.dataAssinatura + 'T00:00:00')
   // Texto extenso ou com várias linhas vira um parágrafo próprio, sem negrito.
   const textoLongo = contrato.servicosAbrangidos.includes('\n') || contrato.servicosAbrangidos.length > 150
@@ -37,7 +39,7 @@ export default function ContratoDoc({ contrato }: Props) {
     <div className="bg-white rounded-2xl border border-slate-200 shadow-card p-8 max-w-3xl mx-auto space-y-5 print:rounded-none print:border-0 print:shadow-none print:max-w-none print:mx-0">
       <div className="text-center border-b border-slate-100 pb-4">
         <p className="text-brand-600 text-3xl font-extrabold tracking-tight">RATZAN</p>
-        <p className="text-xs text-slate-500 mt-1">RATZAN - CONTROLE DE PRAGAS &nbsp;CNPJ: 43.238.618/0001-05 | ☏ +55 (21) 98117-4376</p>
+        <p className="text-xs text-slate-500 mt-1">{empresa.razaoSocial} &nbsp;CNPJ: {empresa.cnpj} | ☏ {empresa.telefone}</p>
       </div>
 
       <h2 className="text-center text-base font-bold text-ink-900 underline underline-offset-4">
@@ -46,8 +48,8 @@ export default function ContratoDoc({ contrato }: Props) {
 
       <p className="text-sm text-slate-700 leading-relaxed">
         Pelo presente instrumento particular, de um lado, como <strong>CONTRATADA</strong>:<br />
-        <strong>RATZAN CONTROLE DE PRAGAS LTDA</strong>, pessoa jurídica de direito privado, inscrita no CNPJ sob o nº <strong>43.238.618/0001-05</strong>,
-        com sede na Rua Conselheiro Lampreia, nº 191, Rio de Janeiro/RJ, neste ato representada por seu representante legal, doravante denominada <strong>CONTRATADA</strong>;
+        <strong>{empresa.razaoSocial}</strong>, pessoa jurídica de direito privado, inscrita no CNPJ sob o nº <strong>{empresa.cnpj}</strong>,
+        com sede na {empresa.endereco}, neste ato representada por seu representante legal, doravante denominada <strong>CONTRATADA</strong>;
       </p>
       <p className="text-sm text-slate-700 leading-relaxed">
         E, de outro lado, como <strong>CONTRATANTE</strong>:<br />
@@ -128,8 +130,8 @@ export default function ContratoDoc({ contrato }: Props) {
         </div>
         <div className="text-sm text-slate-700 space-y-1">
           <p className="font-bold text-ink-900">CONTRATADA:</p>
-          <p>RATZAN CONTROLE DE PRAGAS LTDA</p>
-          <p>CNPJ: 43.238.618/0001-05</p>
+          <p>{empresa.razaoSocial}</p>
+          <p>CNPJ: {empresa.cnpj}</p>
           <p>Representante legal: {contrato.representanteRatzan}</p>
           <p className="pt-6">Assinatura: {'_'.repeat(28)}</p>
         </div>

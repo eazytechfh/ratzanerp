@@ -23,6 +23,7 @@ interface ContratoRow {
   data_assinatura: string | null
   responsavel_contratante: string | null
   representante_ratzan: string | null
+  empresa_emissora: string | null
   criado_em: string
 }
 
@@ -49,6 +50,7 @@ function fromRow(r: ContratoRow): Contrato {
     dataAssinatura: r.data_assinatura ?? '',
     responsavelContratante: r.responsavel_contratante ?? '',
     representanteRatzan: r.representante_ratzan ?? '',
+    empresaEmissora: r.empresa_emissora === 'rtz' ? 'rtz' : 'ratzan',
     criadoEm: r.criado_em,
   }
 }
@@ -76,6 +78,7 @@ function toRow(c: Contrato): ContratoRow {
     data_assinatura: c.dataAssinatura,
     responsavel_contratante: c.responsavelContratante,
     representante_ratzan: c.representanteRatzan,
+    empresa_emissora: c.empresaEmissora ?? 'ratzan',
     criado_em: c.criadoEm,
   }
 }

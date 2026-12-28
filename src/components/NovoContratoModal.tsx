@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { X } from 'lucide-react'
-import type { Cliente, Contrato, Periodicidade } from '../types'
-import { PERIODICIDADES } from '../types'
+import type { Cliente, Contrato, EmpresaEmissora, Periodicidade } from '../types'
+import { EMPRESAS_EMISSORAS, PERIODICIDADES } from '../types'
 import { addContrato } from '../data/contratoStore'
 import { registrarLog } from '../data/logStore'
 import { useAuth } from '../context/AuthContext'
@@ -37,6 +37,7 @@ export default function NovoContratoModal({ cliente, onClose, onCreated }: Props
   const [dataAssinatura, setDataAssinatura] = useState(fmtDate(new Date()))
   const [responsavelContratante, setResponsavelContratante] = useState('')
   const [representanteRatzan, setRepresentanteRatzan] = useState('Humberto Araújo da Silva')
+  const [empresaEmissora, setEmpresaEmissora] = useState<EmpresaEmissora>('ratzan')
   const [errors, setErrors] = useState<Record<string, string>>({})
 
   function validate() {
@@ -76,6 +77,7 @@ export default function NovoContratoModal({ cliente, onClose, onCreated }: Props
       dataAssinatura,
       responsavelContratante: responsavelContratante.trim(),
       representanteRatzan: representanteRatzan.trim(),
+      empresaEmissora,
       criadoEm: fmtDate(new Date()),
     }
 
@@ -215,7 +217,14 @@ export default function NovoContratoModal({ cliente, onClose, onCreated }: Props
                 <input value={responsavelContratante} onChange={(e) => setResponsavelContratante(e.target.value)} placeholder="Ex: Síndico(a), representante..." className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm outline-none focus:border-brand-500" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1.5">Representante Ratzan</label>
+                <label className="block text-sm font-medium text-slate-700 mb-1.5">Empresa emissora do contrato</label>
+                <select value={empresaEmissora} onChange={(e) => setEmpresaEmissora(e.target.value as EmpresaEmissora)} className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm outline-none focus:border-brand-500 bg-white">
+                  <option value="ratzan">Ratzan · CNPJ {EMPRESAS_EMISSORAS.ratzan.cnpj}</option>
+                  <option value="rtz">RTZ · CNPJ {EMPRESAS_EMISSORAS.rtz.cnpj}</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1.5">Representante da empresa emissora</label>
                 <input value={representanteRatzan} onChange={(e) => setRepresentanteRatzan(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm outline-none focus:border-brand-500" />
               </div>
             </div>
