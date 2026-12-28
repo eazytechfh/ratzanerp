@@ -123,7 +123,7 @@ export default function ContratoDoc({ contrato }: Props) {
           <p className="font-bold text-ink-900">CONTRATANTE:</p>
           <p>{contrato.contratanteNome}</p>
           <p>CNPJ/CPF: {contrato.contratanteDocumento || '-'}</p>
-          <p>Responsável: {contrato.responsavelContratante || '_'.repeat(28)}</p>
+          {contrato.responsavelContratante && <p>Responsável: {contrato.responsavelContratante}</p>}
           <p className="pt-6">Assinatura: {'_'.repeat(28)}</p>
         </div>
         <div className="text-sm text-slate-700 space-y-1">

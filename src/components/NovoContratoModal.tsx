@@ -211,7 +211,7 @@ export default function NovoContratoModal({ cliente, onClose, onCreated }: Props
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1.5">Responsável do contratante</label>
+                <label className="block text-sm font-medium text-slate-700 mb-1.5">Responsável do contratante <span className="font-normal text-slate-400">(opcional)</span></label>
                 <input value={responsavelContratante} onChange={(e) => setResponsavelContratante(e.target.value)} placeholder="Ex: Síndico(a), representante..." className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm outline-none focus:border-brand-500" />
               </div>
               <div>
