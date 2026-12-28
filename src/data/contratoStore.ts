@@ -100,3 +100,9 @@ export async function addContrato(contrato: Contrato) {
   if (error) console.error(error)
   return created
 }
+
+export async function removeContrato(id: string) {
+  const { error } = await store.remove(id)
+  if (error) console.error(error)
+  return !error
+}

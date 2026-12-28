@@ -8,7 +8,7 @@ import { useAuth } from '../context/AuthContext'
 import { registrarLog } from '../data/logStore'
 import { getCategoriaById } from '../data/categoriaStore'
 import { useServicos, removeServico } from '../data/servicoStore'
-import { useContratos } from '../data/contratoStore'
+import { useContratos, removeContrato } from '../data/contratoStore'
 import { useAlertas, concluirAlerta } from '../data/alertaStore'
 import { useContasReceberManuais, cancelarContaReceberManual } from '../data/manualReceivableStore'
 import { canAccessRoute } from '../lib/permissions'
@@ -109,6 +109,16 @@ export default function ClienteDetalhe() {
     if (!window.confirm(`Excluir a cobrança "${m.descricao}" de ${fmtMoeda(m.valor)}?\n\nEla também sai do Financeiro (contas a receber e fluxo de caixa).${avisoPago}`)) return
     cancelarContaReceberManual(m.id)
     registrarLog(userEmail ?? 'sistema', 'Cobrança excluída', `${m.clienteNome} — ${m.descricao} (${fmtMoeda(m.valor)})`)
+  }
+
+  async function handleExcluirContrato(c: Contrato) {
+    const vigencia = `${new Date(c.dataInicio + 'T00:00:00').toLocaleDateString('pt-BR')} a ${new Date(c.dataFim + 'T00:00:00').toLocaleDateString('pt-BR')}`
+    if (!window.confirm(`Excluir o contrato de ${fmtMoeda(c.valorTotal)} (vigência ${vigencia})? Esta ação não pode ser desfeita.`)) return
+    if (!(await removeContrato(c.id))) {
+      window.alert('Não foi possível excluir o contrato. Tente novamente.')
+      return
+    }
+    registrarLog(userEmail ?? 'sistema', 'Contrato excluído', `${c.contratanteNome} — ${fmtMoeda(c.valorTotal)} (vigência ${vigencia})`)
   }
 
   function handleExcluirCliente() {
@@ -480,7 +490,20 @@ export default function ClienteDetalhe() {
                   </td>
                   <td className="px-6 py-3 hidden sm:table-cell text-slate-600 truncate max-w-xs">{c.servicosAbrangidos}</td>
                   <td className="px-6 py-3 text-right text-slate-700">{c.valorTotal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</td>
-                  <td className="px-6 py-3 text-brand-600 text-xs font-semibold">Ver contrato</td>
+                  <td className="px-6 py-3">
+                    <div className="flex items-center justify-end gap-2">
+                      <span className="text-brand-600 text-xs font-semibold whitespace-nowrap">Ver contrato</span>
+                      {podeExcluir && (
+                        <button
+                          onClick={(e) => { e.stopPropagation(); handleExcluirContrato(c) }}
+                          className="p-1.5 rounded-md text-rose-600 hover:bg-rose-50"
+                          title="Excluir contrato"
+                        >
+                          <Trash2 size={16} />
+                        </button>
+                      )}
+                    </div>
+                  </td>
                 </tr>
               ))}
               {contratosCliente.length === 0 && (
