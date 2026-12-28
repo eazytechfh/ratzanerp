@@ -101,8 +101,12 @@ create table if not exists contratos (
   data_assinatura date,
   responsavel_contratante text,
   representante_ratzan text,
+  empresa_emissora text default 'ratzan',
   criado_em date default current_date
 );
+
+-- Bancos ja existentes: rode uma vez no SQL Editor do Supabase.
+alter table contratos add column if not exists empresa_emissora text default 'ratzan';
 
 create index if not exists contratos_cliente_id_idx on contratos(cliente_id);
 

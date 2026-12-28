@@ -266,6 +266,24 @@ export interface ContaReceberManual {
 export const PERIODICIDADES = ['Mensal', 'Bimestral', 'Trimestral', 'Semestral', 'Anual', 'Avulso'] as const
 export type Periodicidade = (typeof PERIODICIDADES)[number]
 
+export const EMPRESAS_EMISSORAS = {
+  ratzan: {
+    nomeFantasia: 'RATZAN',
+    razaoSocial: 'RATZAN CONTROLE DE PRAGAS LTDA',
+    cnpj: '43.238.618/0001-05',
+    endereco: 'Rua Conselheiro Lampreia, nº 191, Rio de Janeiro/RJ',
+    telefone: '+55 (21) 98117-4376',
+  },
+  rtz: {
+    nomeFantasia: 'RATZAN',
+    razaoSocial: 'RTZ CONTROLE DE PRAGAS LTDA',
+    cnpj: '69.868.605/0001-03',
+    endereco: 'Rua Conselheiro Lampreia, nº 191, Cosme Velho, Rio de Janeiro/RJ, CEP 22.241-230',
+    telefone: '+55 (21) 98117-4376',
+  },
+} as const
+export type EmpresaEmissora = keyof typeof EMPRESAS_EMISSORAS
+
 export interface Contrato {
   id: string
   clienteId: string
@@ -288,6 +306,7 @@ export interface Contrato {
   dataAssinatura: string
   responsavelContratante: string
   representanteRatzan: string
+  empresaEmissora?: EmpresaEmissora
   criadoEm: string
 }
 
